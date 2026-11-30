@@ -49,7 +49,7 @@ export class DeclarationsController {
   /** DELETE /declarations/:id — delete a declaration */
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  remove(@Param('id') id: string) {
-    this.declarationsService.remove(id);
+  async remove(@Param('id') id: string): Promise<void> {
+    await this.declarationsService.remove(id);
   }
 }
